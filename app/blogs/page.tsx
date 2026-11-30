@@ -9,7 +9,7 @@ export default async function Blogs({
   searchParams: Promise<{ filter?: string }>
 }) {
   const { filter } = await searchParams;
-  let blogs = getBlogs();
+  let blogs = await getBlogs();
   if(filter)
     blogs = blogs.filter(blog => blog.title.toLowerCase().includes(filter.toLowerCase()))
 
