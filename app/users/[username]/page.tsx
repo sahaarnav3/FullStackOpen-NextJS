@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { getBlogsByUserId, getUserById } from "@/app/services/users";
 import Link from "next/link";
 
-const UserPage = async ({ params }: { params: Promise<{ id: string }> }) => {
-  const { id } = await params;
-  const user = await getUserById(Number(id));
+const UserPage = async ({ params }: { params: Promise<{ username: string }> }) => {
+  const { username } = await params;
+  const user = await getUserById(username);
   if (!user) return notFound();
-  const blogs = await getBlogsByUserId(Number(id));
+  const blogs = await getBlogsByUserId(user.id);
 
 
   return (
