@@ -1,14 +1,13 @@
 export const instant = false;
 
 import { notFound } from "next/navigation";
-import { getBlogsByUserId, getUserById } from "@/app/services/users";
+import { getUserWithBlogs } from "@/app/services/users";
 import Link from "next/link";
 
 const UserPage = async ({ params }: { params: Promise<{ username: string }> }) => {
   const { username } = await params;
-  const user = await getUserById(username);
+  const user = await getUserWithBlogs(username);
   if (!user) return notFound();
-  const blogs = await getBlogsByUserId(user.id);
 
 
   return (
@@ -17,7 +16,7 @@ const UserPage = async ({ params }: { params: Promise<{ username: string }> }) =
       <p>Username: <strong>{user.username}</strong></p>
       <h3>Blogs</h3>
       <ul>
-        {blogs.map((blog) => (
+        {user.blogs.map((blog) => (
           <li key={blog.id}>
             <Link href={`/blogs/${blog.id}`}>{blog.title}</Link> - {blog.author}{" "}
             <a href={blog.url} target="_blank">
