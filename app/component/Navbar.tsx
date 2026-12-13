@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useSession, signOut } from "next-auth/react";
 
 export default function Navbar() {
+  const { data: session } = useSession();
+
   return (
     <nav>
       <Link href="/">home</Link>
@@ -9,7 +14,16 @@ export default function Navbar() {
       {" | "}
       <Link href="/users">users</Link>
       {" | "}
-      <Link href="/blogs/new">create new</Link>
+      {session ? (
+        <>
+          <Link href="/blogs/new">create new</Link>
+          {" | "}
+          <em>{session.user?.name} logged in</em>
+          <button onClick={() => signOut()}>logout</button>
+        </>
+      ) : (
+        <Link href="/login">login</Link>
+      )}
     </nav>
   );
 }
