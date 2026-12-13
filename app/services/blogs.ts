@@ -1,6 +1,7 @@
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { blogs } from "../../db/schema";
+import { getCurrentUser } from "./session";
 
 export const getBlogs = async () => {
   return await db.query.blogs.findMany();
@@ -22,9 +23,9 @@ export const increaseLikeCount = async (id: number) => {
 };
 
 export const addBlog = async (title: string, author: string, url: string) => {
-  const user = await db.query.users.findFirst({
-    orderBy: sql`RANDOM()`,
-  });
-  if (!user) throw new Error("Cannot add a blog without an existing user");
+  const user = await getCurrentUser();
+  if(!user)
+    throw new Error("Not Logged In")
+  // if (!user) throw new Error("Cannot add a blog without an existing user");
   await db.insert(blogs).values({ title, author, url, userId: user.id });
 };
