@@ -5,7 +5,14 @@ import { revalidatePath } from "next/cache";
 import { addBlog, increaseLikeCount } from "../services/blogs";
 import { auth } from "@/auth";
 
-export const createBlog = async (prevState: { error: string }, formData: FormData) => {
+export type BlogFormState = {
+  error: string,
+  title: string,
+  author: string,
+  url: string
+}
+
+export const createBlog = async (prevState: {error: string}, formData: FormData) => {
   const session = await auth();
   if(!session)
     redirect("/login")
