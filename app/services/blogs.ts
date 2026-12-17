@@ -4,7 +4,13 @@ import { blogs } from "../../db/schema";
 import { getCurrentUser } from "./session";
 
 export const getBlogs = async () => {
-  return await db.query.blogs.findMany();
+  // return await db.query.blogs.findMany();
+  try {
+    return await db.query.blogs.findMany();
+  } catch (err) {
+    console.error("getBlogs error-------------:", err);
+    throw err; // or inspect what `err` actually contains
+  }
 };
 
 export const getBlogById = async (id: number) => {

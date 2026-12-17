@@ -1,10 +1,15 @@
+"use client"
+
 import { createBlog } from "@/app/actions/blogs";
+import { useActionState } from "react";
 
 export default function NewBlog() {
+  const [state, formAction] = useActionState(createBlog, { error: ""});
+
   return (
     <div>
       <h2>Create New Blog</h2>
-      <form action={createBlog}>
+      <form action={formAction}>
         <div>
           <label>Title {" "}</label>
           <input type="text" name="title" required />
@@ -18,6 +23,7 @@ export default function NewBlog() {
           <input type="text" name="url" required />
         </div>
         <button type="submit">Create</button>
+        {state.error && <p style={{ color: "red" }}>{state.error}</p> }
       </form>
     </div>
   );
