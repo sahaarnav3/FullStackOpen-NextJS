@@ -5,13 +5,6 @@ import { revalidatePath } from "next/cache";
 import { addBlog, increaseLikeCount } from "../services/blogs";
 import { auth } from "@/auth";
 
-export type BlogFormState = {
-  error: string,
-  title: string,
-  author: string,
-  url: string
-}
-
 export const createBlog = async (prevState: {error: string}, formData: FormData) => {
   const session = await auth();
   if(!session)
@@ -21,11 +14,11 @@ export const createBlog = async (prevState: {error: string}, formData: FormData)
   const author = formData.get("author") as string;
   const url = formData.get("url") as string;
   if(!title || title?.length < 5)
-    return { error: "Please give a title with a minimum length of 5 characters"}
+    return { error: "Please give a title with a minimum length of 5 characters", values: {title, author, url}}
   if(!author || author?.length < 5)
-    return { error: "Please give an author with a minimum length of 5 characters"}
+    return { error: "Please give an author with a minimum length of 5 characters", values: {title, author, url}}
   if(!url || url?.length < 5)
-    return { error: "Please give a url with a minimum length of 5 characters"}
+    return { error: "Please give a url with a minimum length of 5 characters", values: {title, author, url}}
 
   await addBlog(title, author, url);
 
