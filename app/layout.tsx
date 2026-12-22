@@ -1,3 +1,4 @@
+import "./globals.css"
 import Navbar from "./component/Navbar";
 import AuthSessionProvider from "./component/AuthSessionProvider";
 import { NotificationProvider } from "./component/NotificationContext";
@@ -10,7 +11,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-screen bg-background text-foreground" >
         <AuthSessionProvider>
           <NotificationProvider>
             <Navbar />
