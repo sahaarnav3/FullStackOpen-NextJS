@@ -1,10 +1,23 @@
 "use client"
 
 import { createBlog } from "@/app/actions/blogs";
-import { useActionState } from "react";
+import { useNotification } from "@/app/component/NotificationContext";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
 
 export default function NewBlog() {
-  const [state, formAction] = useActionState(createBlog, { error: "", values: {title: "", author: "", url: ""}});
+  const [state, formAction] = useActionState(createBlog, { error: "", values: {title: "", author: "", url: ""}, success: false});
+
+  const { showNotification } = useNotification();
+  const router = useRouter();
+
+  useEffect(() => {
+    if(state.success){
+      showNotification("Blog Created Successfully")
+      router.push("/blogs")
+    }
+  }, [state, showNotification, router])
+
   return (
     <div>
       <h2>Create New Blog</h2>

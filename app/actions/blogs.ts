@@ -14,16 +14,16 @@ export const createBlog = async (prevState: {error: string}, formData: FormData)
   const author = formData.get("author") as string;
   const url = formData.get("url") as string;
   if(!title || title?.length < 5)
-    return { error: "Please give a title with a minimum length of 5 characters", values: {title, author, url}}
+    return { error: "Please give a title with a minimum length of 5 characters", values: {title, author, url}, success: false}
   if(!author || author?.length < 5)
-    return { error: "Please give an author with a minimum length of 5 characters", values: {title, author, url}}
+    return { error: "Please give an author with a minimum length of 5 characters", values: {title, author, url}, success: false}
   if(!url || url?.length < 5)
-    return { error: "Please give a url with a minimum length of 5 characters", values: {title, author, url}}
+    return { error: "Please give a url with a minimum length of 5 characters", values: {title, author, url}, success: false}
 
   await addBlog(title, author, url);
 
   revalidatePath("/blogs");
-  redirect("/blogs");
+  return { error: "", values: {title, author, url}, success: true}
 };
 
 export const increaseBlogLike = async (formData: FormData) => {
