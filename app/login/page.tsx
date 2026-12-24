@@ -24,23 +24,38 @@ export default function LoginPage() {
   };
 
   return (
-    <div>
-      <h2>Login</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>
-            Username
-            <input type="text" name="username" required />
-          </label>
+    <div className="mx-auto max-w-3xl px-4 py-8">
+      <h2 className="mb-4 text-3xl font-bold">Login</h2>
+
+      <form onSubmit={handleSubmit} className="border-2 rounded p-5">
+        {error && <p className="text-red-600 mb-4">{error}</p>}
+
+        <div className="mb-4">
+          <label className="font-bold text-xl block mb-1">Username</label>
+          <input
+            type="text"
+            name="username"
+            required
+            className="border rounded px-2 py-1 w-full text-lg"
+          />
         </div>
-        <div>
-          <label>
-            Password
-            <input type="password" name="password" required />
-          </label>
+
+        <div className="mb-4">
+          <label className="font-bold text-xl block mb-1">Password</label>
+          <input
+            type="password"
+            name="password"
+            required
+            className="border rounded px-2 py-1 w-full text-lg"
+          />
         </div>
-        <button type="submit">Login</button>
+
+        <button
+          type="submit"
+          className="border rounded px-3 py-1 hover:bg-white font-semibold cursor-pointer"
+        >
+          Login
+        </button>
       </form>
     </div>
   );

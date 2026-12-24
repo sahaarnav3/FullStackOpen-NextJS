@@ -6,6 +6,7 @@ import { users } from "../../db/schema";
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
+import { saveToken } from "../services/users";
 
 export const registerUser = async (
   prevState: { error: string },
@@ -49,3 +50,16 @@ export const registerUser = async (
   revalidatePath("/users");
   redirect("/login");
 };
+
+export const generateAndSaveToken = async(
+  formData: FormData,
+) => {
+  const username = (formData.get('username') as string).trim();
+  const newToken = crypto.randomUUID();
+  try {
+    await saveToken(username, newToken)
+  } catch (error) {
+    console.log("catched error", error);
+  }
+  revalidatePath('/me');
+}

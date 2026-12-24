@@ -24,3 +24,9 @@ export const getUserWithBlogs = async (username: string) => {
     with: { blogs: true }
   });
 };
+
+export const saveToken = async(username: string, token: string) => {
+  const user = await getUserById(username);
+  if(user)
+    await db.update(users).set({ currentToken: token}).where(eq(users.username, username))
+}
