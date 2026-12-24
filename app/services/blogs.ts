@@ -33,5 +33,6 @@ export const addBlog = async (title: string, author: string, url: string) => {
   if(!user)
     throw new Error("Not Logged In")
   // if (!user) throw new Error("Cannot add a blog without an existing user");
-  await db.insert(blogs).values({ title, author, url, userId: user.id });
+  const [newBlog] = await db.insert(blogs).values({ title, author, url, userId: user.id }).returning();
+  return newBlog;
 };

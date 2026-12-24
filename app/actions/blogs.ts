@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { addBlog, increaseLikeCount } from "../services/blogs";
 import { auth } from "@/auth";
+import { createReadingList } from "../services/readingLists";
 
 export const createBlog = async (prevState: {error: string}, formData: FormData) => {
   const session = await auth();
@@ -20,8 +21,8 @@ export const createBlog = async (prevState: {error: string}, formData: FormData)
   if(!url || url?.length < 5)
     return { error: "Please give a url with a minimum length of 5 characters", values: {title, author, url}, success: false}
 
-  await addBlog(title, author, url);
-
+  const blogDetails = await addBlog(title, author, url);
+  await createReadingList(blogDetails.id);
   revalidatePath("/blogs");
   return { error: "", values: {title, author, url}, success: true}
 };
